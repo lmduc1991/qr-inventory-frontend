@@ -1,0 +1,372 @@
+/* ===== ROOT ===== */
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ===== APP LAYOUT ===== */
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f5f5f8;
+  color: #222;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.app-status {
+  font-size: 0.8rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  margin-left: auto;
+  margin-right: 0.75rem;
+}
+
+.app-status.online {
+  background: #d1e7dd;
+  border: 1px solid #198754;
+  color: #0a3622;
+}
+
+.app-status.offline {
+  background: #f8d7da;
+  border: 1px solid #dc3545;
+  color: #842029;
+}
+
+/* ===== NAV TABS (Desktop) ===== */
+
+.app-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  color: #444;
+  background: #f2f2f5;
+  font-weight: 500;
+}
+
+.tab-link-active {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+
+.app-main {
+  flex: 1;
+  padding: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== PAGE CARD ===== */
+
+.page {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Ensure any page never pushes beyond viewport width */
+.page {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Specific to Items page container */
+.items-page {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===== INPUTS ===== */
+
+.page input[type="text"],
+.page input[type="password"],
+.page textarea {
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  font-size: 0.92rem;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+
+/* ===== BUTTONS (HIGH CONTRAST) ===== */
+
+button {
+  padding: 12px 15px !important;
+  font-size: 1rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  border: none;
+  width: auto;
+  color: #fff !important;
+  white-space: normal !important; /* allow wrapping */
+}
+
+/* default gray */
+button {
+  background: #6c757d !important;
+}
+
+/* color variations */
+button.primary {
+  background: #0d6efd !important;
+}
+button.success {
+  background: #198754 !important;
+}
+button.danger {
+  background: #dc3545 !important;
+}
+button.light {
+  background: #e2e6ea !important;
+  color: #111 !important;
+}
+
+button:hover {
+  opacity: 0.88;
+}
+
+/* ===== SCAN PAGE ===== */
+
+.scan-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scan-page #reader {
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 420px;
+}
+
+/* ===== ITEMS PAGE ===== */
+
+.filters-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Only the table area should scroll sideways */
+.table-wrapper {
+  width: 100%;
+  max-height: 70vh;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Freeze table header row while scrolling */
+.table-wrapper table thead th {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;   /* light background so text is readable */
+  z-index: 10;           /* make sure header stays above table body */
+  background-color: #ffffff;
+  border-bottom: 2px solid #ddd;
+}
+
+/* table is wider than the screen -> scroll inside wrapper */
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  width: max-content;      /* important: don't force 100%, allow horizontal scroll */
+}
+
+/* cells */
+.table-wrapper th,
+.table-wrapper td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+/* Sticky header + zebra + hover */
+.table-wrapper th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  z-index: 10;
+  font-weight: 600;
+}
+
+.table-wrapper tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.table-wrapper tr:hover td {
+  background: #e8f0ff;
+}
+
+/* ===== FLOATING "BACK TO TOP" BUTTON ===== */
+.floating-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 100px;
+  background: #2563eb;
+  padding: 12px 16px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  z-index: 999;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media (max-width: 768px) {
+
+  .app-header {
+    padding: 8px 10px;
+  }
+
+  .app-title {
+    font-size: 1rem;
+  }
+
+  /* Leave space so content isn't hidden behind bottom nav */
+  .app-main {
+    padding: 8px;
+    padding-bottom: 90px;
+  }
+
+  .page {
+    padding: 12px;
+  }
+
+  /* Buttons full-width on phone (but still inside page width) */
+  .page button {
+    width: 100% !important;
+    margin-bottom: 8px;
+  }
+
+  .table-wrapper button {
+    width: auto !important;
+    padding: 4px 6px !important;
+    font-size: 0.75rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scan-page #reader {
+    width: 100%;
+    margin: 0 auto 12px;
+  }
+
+  /* Items page toolbar vertical on phone */
+  .items-page .filters-panel,
+  .items-page .items-toolbar,
+  .items-page .toolbar-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .items-page .filters-panel button,
+  .items-page .filters-panel input,
+  .items-page .filters-panel select,
+  .items-page .items-toolbar button,
+  .items-page .items-toolbar input,
+  .items-page .items-toolbar select {
+    width: 100%;
+  }
+
+  /* Table: slightly smaller font but still scroll sideways */
+  .table-wrapper table {
+    font-size: 0.82rem;
+  }
+
+  .table-wrapper th,
+  .table-wrapper td {
+    padding: 6px 8px;
+  }
+
+  /* Bottom Navigation Bar */
+  .app-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    justify-content: space-around;
+    padding: 8px 0;
+    background: #ffffff;
+    border-top: 1px solid #ddd;
+    z-index: 999;
+  }
+
+  .app-tabs .tab-link {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 0;
+    background: none;
+    border: none;
+    color: #444;
+  }
+
+  .app-tabs .tab-link-active {
+    color: #2563eb;
+    font-weight: 700;
+    border-bottom: 3px solid #2563eb;
+    padding-bottom: 8px;
+  }
+
+  .floating-top-btn {
+    display: none;
+  }
+}
+
+/* ===== DESKTOP SCAN LAYOUT ===== */
+@media (min-width: 900px) {
+  .scan-layout {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .scan-left {
+    flex: 0 0 360px;
+  }
+
+  .scan-right {
+    flex: 1;
+  }
+}
